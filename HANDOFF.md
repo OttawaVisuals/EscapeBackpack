@@ -1,5 +1,13 @@
 # Project Handoff
 
+## 2026-10-31 Shops and expense lines can be added, renamed and hidden Claude
+
+On the Print costs tab (escapepack.ca/design/norse-box/): shops (Add shop, type over a name, hide with the cross) and the three expense tables (Add line, rename with the pencil, hide). Hidden items are kept and come back with "Show removed shops and lines". Stored as plain keys in the shared Studio copy (`extra:<kind>` lists, `shop:<id>:name`, `<line>:name`, `<row>:gone`); no new Worker change. Reset removes added shops and lines for everyone. Made parts is now "Made parts and other costs" (rune stamps, mailer bag, shipping go there). Tested locally with the Studio Worker: add, rename, hide, restore, second device, reset; no console errors. Not published or committed yet. Known limit: two people adding a shop within a second can overwrite one another's entry in the list.
+
+## 2026-10-29 Print costs tab rebuilt for several shops Claude
+
+Print costs (in `NorseBackpack/Tools/build_full_adventure.py`, `SHOPS`, `quote_block`, `costs_html`) now holds one quote per shop, product and quantity (25 to 1,000), with shipping, quote date, link and a spec box per quote. The page takes the cheapest per item (a shop can be unticked or picked alone), optional 13% HST, and shows printing per box if everything came from one shop. The 20 Oct quotes sit under "Existing quotes (Newprint or LoudMouth)" because the shop was not recorded. Other shops (LoudMouth, ASAP PM, ePrint It, Allegra, Vistaprint Canada, Printcloud) have no quotes yet; they come from a web search, not from the designer. Checked in the browser over HTTP: totals, cheapest, HST, one-shop mode, no console errors. Later the same day: quantity grid now 25, 50, 100, 200, 250, 500, 1,000 (LoudMouth 200, Newprint 250); each cheapest cell shows the price per copy; new "Order to cover your run" table (boxes needed, default 350) shows per shop the smallest quote that covers it. First rebuild was published (670cc1e site, 3f455c8 design); the quantity change is not published or committed. Next: enter quotes for the same flyer spec at 100, then run `publish_full_adventure.py`.
+
 ## 2026-10-27 Notes boxes on the Print costs page Claude
 
 Added an editable Notes box to every priced row on the Print costs tab (print products, envelopes/packs, boxes, made parts). Defaults live in `NOTES` in `NorseBackpack/Tools/build_full_adventure.py` (seeded: flyer 5.5 x 8.5 · 1 side, the cheapest-quote spec). Edits save in the browser (localStorage); "Copy all notes" copies item + note so they can be pasted into `NOTES` to keep them. Checked in the browser over HTTP: 19 boxes, typing saves, reset clears; no new console errors. Next: send the other cheapest-quote specs to add to `NOTES`.

@@ -113,3 +113,7 @@ Before ending a work session or switching agents, update `HANDOFF.md`:
 - Keep only the latest useful session details; durable rules belong here, not in the handoff.
 
 When taking over, verify the handoff against `git status` and the actual files. The repository state wins if the handoff is stale.
+
+## Stale Files
+
+When you replace, supersede or stop using a file, add a row to `STALE.md` (repo root) in the same session instead of deleting it. Log throwaway files (previews, exports, test output) too, as `temp`. The designer reviews `STALE.md` at the end of the project and archives or deletes in one pass. Never delete a file that is not in the log without asking.
